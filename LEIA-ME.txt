@@ -21,3 +21,7 @@ O que preencher
 Como colocar no ar
   É um site estático: basta enviar a pasta inteira para qualquer hospedagem
   (Hostinger, Locaweb, HostGator, Netlify, Vercel, GitHub Pages etc.).
+
+Itens retirados temporariamente (recolocar quando estiverem definidos)
+  - Rodapé, abaixo do endereço:  <span>(85) XXXX-XXXX</span>  (telefone do posto)
+  - Regulamento, primeiro item:  <li>Pontos válidos por X meses a partir do abastecimento.</li>
