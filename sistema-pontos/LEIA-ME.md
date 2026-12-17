@@ -68,7 +68,7 @@ próxima hora se a internet ou o servidor falharem.
 1. **Sign In / Providers → Email**: deixe ativo.
 2. **Email Templates → Magic Link**: troque o texto para mostrar o código, por exemplo:
    `Seu código de acesso Ebenezer Pontos: {{ .Token }}`
-3. **URL Configuration → Site URL**: `https://renansilllva256-gif.github.io/ebenezercombustiveis-site/`
+3. **URL Configuration → Site URL**: `https://rbsistemas.github.io/ebenezercombustiveis-site/`
 4. Para enviar muitos e-mails, configure um SMTP próprio (Authentication → SMTP); o envio padrão do Supabase tem limite baixo por hora.
 5. **Equipe do caixa**: em Authentication → Users → *Add user*, crie o usuário com e-mail e senha.
    Depois, no SQL Editor (troque o e-mail, o nome e o papel `caixa` ou `gerente`):
@@ -86,7 +86,7 @@ nunca a service_role). O site sai do modo demonstração na hora.
 1. Registre o domínio (ex.: `ebenezercombustiveis.com.br` em registro.br).
 2. No GitHub: repositório → Settings → Pages → Custom domain → digite o domínio → Save.
 3. No registro.br, crie os registros DNS que o GitHub mostrar (4 registros A para `185.199.108.153`,
-   `185.199.109.153`, `185.199.110.153`, `185.199.111.153` e um CNAME `www` para `renansilllva256-gif.github.io`).
+   `185.199.109.153`, `185.199.110.153`, `185.199.111.153` e um CNAME `www` para `rbsistemas.github.io`).
 4. Quando o GitHub confirmar, marque **Enforce HTTPS** e troque o Site URL do passo 3.
 
 ## Operação do dia a dia
