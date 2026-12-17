@@ -1,24 +1,6 @@
-/* ============================================================
-   CONFIGURAÇÃO DO PROGRAMA — altere aqui
-   ============================================================ */
-const CONFIG = {
-  // Pontos por litro abastecido (qualquer combustível). Ainda a definir.
-  pontosPorLitro: 1,
-
-  // Prêmios e custo em pontos. Valores de exemplo.
-  premios: [
-    { nome: 'Café na conveniência', custo: 54 },
-    { nome: 'Lavagem simples', custo: 216 },
-    { nome: 'Desconto na troca de óleo', custo: 540 },
-    { nome: 'Lavagem completa', custo: 648 }
-  ],
-
-  // Endereço da função "saldo" do Supabase (veja sistema-pontos/LEIA-ME.md), ex.:
-  // 'https://SEU-PROJETO.supabase.co/functions/v1/saldo'
-  // Enquanto estiver vazio, a consulta mostra um saldo de DEMONSTRAÇÃO.
-  apiSaldo: ''
-};
-/* ============================================================ */
+// Configuração em config.js (carregado antes deste arquivo).
+const CONFIG = window.EBENEZER_CONFIG;
+const MODO_DEMO = !(CONFIG.supabaseUrl && CONFIG.supabaseAnonKey);
 
 function cpfValido(c) {
   if (c.length !== 11 || /^(\d)\1{10}$/.test(c)) return false;
@@ -102,26 +84,20 @@ document.addEventListener('DOMContentLoaded', () => {
     res.querySelector('strong').textContent = fmt(valor) + ' pontos';
     res.hidden = false;
   };
-  form.addEventListener('submit', async (e) => {
+  // Com o sistema real ligado, o saldo só aparece na Área do cliente (com login),
+  // para ninguém consultar o CPF de outra pessoa.
+  if (!MODO_DEMO) {
+    form.hidden = true;
+    document.querySelector('[data-saldo-real]').hidden = false;
+  }
+  form.addEventListener('submit', (e) => {
     e.preventDefault();
     const digitos = doc.value.replace(/\D/g, '');
     if (!cpfValido(digitos)) {
       mostrarErro('CPF inválido. Confira os 11 números.');
       return;
     }
-    if (!CONFIG.apiSaldo) {
-      mostrarSaldo('Saldo (demonstração)', saldoApp);
-      return;
-    }
-    try {
-      const r = await fetch(CONFIG.apiSaldo + '?cpf=' + encodeURIComponent(digitos), { headers: { Accept: 'application/json' } });
-      if (r.status === 404) { mostrarErro('Ainda não há pontos para este CPF. Peça CPF na nota no próximo abastecimento.'); return; }
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      const dados = await r.json();
-      if (typeof dados.saldo !== 'number' || !isFinite(dados.saldo)) throw new Error('resposta inválida');
-      mostrarSaldo('Seu saldo', dados.saldo);
-    } catch (err) {
-      mostrarErro('Não foi possível consultar agora. Tente novamente em alguns minutos.');
-    }
+    // Demonstração: o programa ainda não começou, então todo saldo é zero.
+    mostrarSaldo('Seu saldo', 0);
   });
 });

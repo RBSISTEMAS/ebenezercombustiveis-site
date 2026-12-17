@@ -11,8 +11,14 @@ AppPosto emite NFC-e ──► pasta de XML no computador do posto
                                 │  HTTPS + token
                      Supabase: função importar-nfce ──► banco (notas, pontos)
                                                               │
-                     Site "Consulte seu saldo" ──► função saldo
+     Área do cliente (login por código no e-mail) ──► saldo, extrato, adicionar nota pelo QR code
+     Tela do caixa (login da equipe) ──► consultar CPF, resgatar prêmio, crédito manual (gerente)
 ```
+
+**Modo demonstração:** enquanto `config.js` não tiver os dados do Supabase, o site inteiro
+funciona sem servidor, com tudo zerado e dados fictícios guardados só no navegador.
+Para demonstrar: abra `caixa.html` (qualquer e-mail/senha), use "Simular abastecimento",
+e depois `cliente.html` (qualquer e-mail, qualquer código de 6 números).
 
 ## Regras que o sistema aplica
 
@@ -38,9 +44,7 @@ Mudar `pontos_por_litro` vale para notas importadas **depois** da mudança.
    npx supabase login
    npx supabase link --project-ref SEU_PROJECT_REF
    npx supabase secrets set IMPORT_TOKEN=UM_TOKEN_LONGO_E_ALEATORIO
-   npx supabase secrets set SITE_ORIGEM=https://renansilllva256-gif.github.io
    npx supabase functions deploy importar-nfce --no-verify-jwt
-   npx supabase functions deploy saldo --no-verify-jwt
    ```
    Para gerar o token no PowerShell: `-join ((48..57)+(65..90)+(97..122) | Get-Random -Count 48 | % {[char]$_})`
    Guarde o token: ele vai no `config.json` do posto. **Não coloque o token no GitHub.**
@@ -60,24 +64,46 @@ O programa envia só os XMLs dos últimos `diasParaTras` dias (10) que ainda nã
 não reenvia o que já foi, espera 2 minutos depois que o arquivo é gravado e tenta de novo na
 próxima hora se a internet ou o servidor falharem.
 
-### 3. Site
-No `script.js` do site, preencha `apiSaldo: 'https://SEU_PROJECT_REF.supabase.co/functions/v1/saldo'`.
+### 3. Login do cliente e da equipe (Supabase → Authentication)
+1. **Sign In / Providers → Email**: deixe ativo.
+2. **Email Templates → Magic Link**: troque o texto para mostrar o código, por exemplo:
+   `Seu código de acesso Ebenezer Pontos: {{ .Token }}`
+3. **URL Configuration → Site URL**: `https://renansilllva256-gif.github.io/ebenezercombustiveis-site/`
+4. Para enviar muitos e-mails, configure um SMTP próprio (Authentication → SMTP); o envio padrão do Supabase tem limite baixo por hora.
+5. **Equipe do caixa**: em Authentication → Users → *Add user*, crie o usuário com e-mail e senha.
+   Depois, no SQL Editor (troque o e-mail, o nome e o papel `caixa` ou `gerente`):
+   ```sql
+   insert into funcionarios (user_id, nome, papel)
+   select id, 'Ana', 'caixa' from auth.users where email = 'ana@exemplo.com';
+   ```
+   Para tirar o acesso: `update funcionarios set ativo = false where nome = 'Ana';`
+
+### 4. Site
+Em `config.js`, preencha `supabaseUrl` e `supabaseAnonKey` (Project Settings → API: "Project URL" e a chave **anon public**;
+nunca a service_role). O site sai do modo demonstração na hora.
+
+### 5. Domínio próprio (opcional)
+1. Registre o domínio (ex.: `ebenezercombustiveis.com.br` em registro.br).
+2. No GitHub: repositório → Settings → Pages → Custom domain → digite o domínio → Save.
+3. No registro.br, crie os registros DNS que o GitHub mostrar (4 registros A para `185.199.108.153`,
+   `185.199.109.153`, `185.199.110.153`, `185.199.111.153` e um CNAME `www` para `renansilllva256-gif.github.io`).
+4. Quando o GitHub confirmar, marque **Enforce HTTPS** e troque o Site URL do passo 3.
 
 ## Operação do dia a dia
 - Frentista: perguntar **"CPF na nota?"** em todo abastecimento.
-- Resgate de prêmio e crédito manual (por enquanto pelo SQL Editor do Supabase; a tela do caixa ainda será feita):
-  ```sql
-  insert into ajustes (cpf, pontos, tipo, motivo, autor)
-  values ('52998224725', -216, 'resgate', 'Lavagem simples', 'Gerente Fulano');
-  select consultar_saldo('52998224725');
-  ```
+- Resgate de prêmio: `caixa.html` → CPF do cliente → Resgatar (confere o saldo e registra quem fez).
+- Crédito manual (só gerente): mesma tela, com motivo obrigatório.
+- Prêmios e custos: tabela `premios` no Supabase (Table Editor).
+- Cliente que esqueceu o CPF: entra em `cliente.html` e adiciona a nota pelo QR code em até 7 dias
+  (`config.prazo_reivindicar_dias`). Para ligar o CPF à conta, ele usa a chave de um cupom recente com CPF
+  na nota: isso impede que alguém se cadastre com o CPF de outra pessoa.
 
 ## Limites conhecidos
 - **GNV** é vendido em m³: conta 1 ponto por m³ (como litro).
 - Com validade ligada, os resgates são descontados do total, não das notas mais antigas primeiro.
-- Quem souber um CPF consegue ver o saldo dele no site (só o número de pontos). Para esconder,
-  será preciso login do cliente.
-- **LGPD**: o sistema guarda CPF. Publique uma política de privacidade e cite o uso do CPF no regulamento.
+- O leitor de QR code pela câmera funciona no Chrome/Edge (Android e computador). No iPhone o cliente
+  digita os 44 números da chave impressos no cupom.
+- **LGPD**: a política está em `privacidade.html`; preencha o e-mail do encarregado e peça a um advogado para revisar.
 
 ## Testes
 ```

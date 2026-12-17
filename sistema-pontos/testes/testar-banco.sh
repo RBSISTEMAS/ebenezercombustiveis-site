@@ -14,6 +14,10 @@ trap '"$BIN/pg_ctl" -D "$TMP/db" stop -m fast >/dev/null 2>&1 || true; rm -rf "$
 "$BIN/pg_ctl" -D "$TMP/db" -o "-p $PORTA -k $TMP" -l "$TMP/log" start >/dev/null
 P() { psql -h "$TMP" -p $PORTA -U postgres -X -q -v ON_ERROR_STOP=1 "$@"; }
 P -c "create role anon; create role authenticated; create role service_role;"
+# Imitação mínima do Supabase Auth: auth.users e auth.uid() lendo o "sub" do token.
+P -c "create schema auth; create table auth.users (id uuid primary key);
+      create function auth.uid() returns uuid language sql stable as \$\$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid \$\$;
+      grant usage on schema auth to anon, authenticated, service_role; grant execute on function auth.uid() to public;"
 P -f "$AQUI/../supabase/schema.sql"
 P -f "$AQUI/../supabase/schema.sql"   # rodar duas vezes não pode quebrar nem duplicar
 
@@ -64,4 +68,57 @@ for papel in anon authenticated; do
   if VAL "set role $papel; select count(*) from notas" >/dev/null 2>&1; then echo "FALHOU: $papel leu notas"; exit 1; fi
   if VAL "set role $papel; select consultar_saldo('52998224725')" >/dev/null 2>&1; then echo "FALHOU: $papel chamou função"; exit 1; fi
 done
+# ================= PARTE 2: login, QR code, caixa =================
+P -c "update config set pontos_por_litro = 1, validade_meses = null; delete from ajustes; delete from notas"
+U1=11111111-1111-1111-1111-111111111111; U2=22222222-2222-2222-2222-222222222222
+CX=33333333-3333-3333-3333-333333333333; GE=44444444-4444-4444-4444-444444444444
+P -c "insert into auth.users values ('$U1'),('$U2'),('$CX'),('$GE');
+      insert into funcionarios values ('$CX','Ana','caixa',true),('$GE','Bruno','gerente',true);"
+COMO() { VAL "set role authenticated; set request.jwt.claim.sub = '$1'; $2"; }
+J() { node -e "const o=JSON.parse(process.argv[1]);process.stdout.write(String(process.argv[2].split('.').reduce((a,k)=>a?.[k],o)))" "$1" "$2"; }
+
+igual "$(reg autorizada-com-cpf.xml)" inserida "nota do cliente 1 (40 pts)"
+igual "$(reg autorizada-sem-cpf.xml)" inserida "nota sem CPF (40 pts)"
+K1=$(node -e "process.stdout.write(require('$TMP/docs.json').find(x=>x.arquivo==='autorizada-com-cpf.xml').nota.chave)")
+K3=$(node -e "process.stdout.write(require('$TMP/docs.json').find(x=>x.arquivo==='autorizada-sem-cpf.xml').nota.chave)")
+
+igual "$(J "$(COMO $U1 'select meu_cadastro()')" vinculado)" false "conta nova sem CPF"
+igual "$(COMO $U1 "select vincular_cpf('529.982.247-25', '$K3')")" nota_nao_confere "chave de nota sem esse CPF não prova nada"
+igual "$(COMO $U1 "select vincular_cpf('529.982.247-24', '$K1')")" cpf_invalido "CPF inválido"
+igual "$(COMO $U1 "select vincular_cpf('529.982.247-25', '$K1')")" vinculado "vínculo com chave certa"
+igual "$(COMO $U1 "select vincular_cpf('529.982.247-25', '$K1')")" ja_vinculado "vínculo repetido"
+igual "$(COMO $U2 "select vincular_cpf('529.982.247-25', '$K1')")" cpf_ja_cadastrado "outra conta não pega o mesmo CPF"
+M=$(COMO $U1 'select meu_cadastro()')
+igual "$(J "$M" cpf)" "***.982.247-**" "CPF mascarado"; igual "$(J "$M" saldo)" 40 "saldo no login"
+
+igual "$(J "$(COMO $U1 "select reivindicar_nota('$K3')")" resultado)" reivindicada "reivindicar nota sem CPF"
+igual "$(J "$(COMO $U1 "select reivindicar_nota('$K3')")" resultado)" ja_sua "de novo"
+igual "$(J "$(COMO $U2 "select reivindicar_nota('$K3')")" resultado)" sem_cadastro "conta sem CPF não reivindica"
+igual "$(J "$(COMO $U1 "select reivindicar_nota('2326125336488700016365001000000999112345678')")" resultado)" nao_encontrada "nota inexistente"
+igual "$(J "$(COMO $U1 'select meu_cadastro()')" saldo)" 80 "40 + 40 reivindicados"
+P -c "update notas set cpf = null, emitida_em = now() - interval '8 days' where chave = '$K3'"
+igual "$(J "$(COMO $U1 "select reivindicar_nota('$K3')")" resultado)" fora_do_prazo "mais de 7 dias"
+P -c "update notas set cpf = '52998224725', emitida_em = now() where chave = '$K3'"
+
+if COMO $U1 "select caixa_consultar('52998224725')" >/dev/null 2>&1; then echo "FALHOU: cliente usou o caixa"; exit 1; fi
+igual "$(COMO $U1 'select coalesce(caixa_eu()::text, $$null$$)')" null "cliente não é funcionário"
+igual "$(J "$(COMO $CX 'select caixa_eu()')" premios.length)" 4 "prêmios no caixa"
+C=$(COMO $CX "select caixa_consultar('529.982.247-25')")
+igual "$(J "$C" saldo)" 80 "caixa vê saldo"; igual "$(J "$C" tem_login)" true "caixa vê que tem login"
+P1=$(VAL "select id from premios where custo = 54"); P4=$(VAL "select id from premios where custo = 648")
+igual "$(J "$(COMO $CX "select caixa_resgatar('52998224725', $P4)")" motivo)" saldo_insuficiente "648 > 80"
+R=$(COMO $CX "select caixa_resgatar('52998224725', $P1)")
+igual "$(J "$R" ok)" true "resgate do café"; igual "$(J "$R" saldo)" 26 "80 - 54"
+igual "$(VAL "select autor from ajustes where tipo='resgate'")" "Ana (caixa)" "resgate registra quem fez"
+if COMO $CX "select caixa_creditar('52998224725', 10, 'teste')" >/dev/null 2>&1; then echo "FALHOU: caixa creditou"; exit 1; fi
+if COMO $GE "select caixa_creditar('52998224725', 10, '')" >/dev/null 2>&1; then echo "FALHOU: crédito sem motivo"; exit 1; fi
+igual "$(J "$(COMO $GE "select caixa_creditar('52998224725', 10, 'Nota perdida 12/12')")" saldo)" 36 "gerente credita"
+P -c "update funcionarios set ativo = false where user_id = '$CX'"
+if COMO $CX "select caixa_consultar('52998224725')" >/dev/null 2>&1; then echo "FALHOU: funcionário inativo"; exit 1; fi
+for papel in anon; do
+  if VAL "set role $papel; select meu_cadastro()" >/dev/null 2>&1; then echo "FALHOU: anon chamou meu_cadastro"; exit 1; fi
+done
+if COMO $U1 "select consultar_saldo('52998224725')" >/dev/null 2>&1; then echo "FALHOU: cliente consultou CPF alheio direto"; exit 1; fi
+igual "$(VAL "select cpf_valido('00000000191')::text || cpf_valido('11111111111')::text")" truefalse "cpf_valido"
+
 echo "banco: todos os testes passaram"

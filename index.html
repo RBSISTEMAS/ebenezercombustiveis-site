@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
 <link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
 <script src="script.js" defer></script>
 </head>
 <body>
@@ -115,7 +116,12 @@
       <button class="btn btn--azul" type="submit">Consultar</button>
       <div class="saldo__res" data-saldo-res role="status" hidden></div>
       <div class="saldo__erro" data-saldo-erro role="alert" hidden></div>
+      <a class="btn btn--contorno-azul" href="cliente.html">Entrar na área do cliente</a>
     </form>
+    <div class="saldo__form" data-saldo-real hidden>
+      <p>Veja seu saldo, seu extrato e adicione notas em que esqueceu de pedir CPF.</p>
+      <a class="btn btn--azul" href="cliente.html">Entrar na área do cliente</a>
+    </div>
   </div>
 </section>
 
@@ -125,6 +131,8 @@
     <li>Pontuação apenas com identificação no momento do pagamento.</li>
     <li>Todos os combustíveis pontuam igual; frações de ponto não são acumuladas.</li>
     <li>Pontos não são transferíveis nem convertidos em dinheiro.</li>
+    <li>Esqueceu o CPF na nota? Adicione a nota pelo QR code na <a href="cliente.html">área do cliente</a> em até 7 dias.</li>
+    <li>O CPF é usado só para o programa de pontos, conforme a <a href="privacidade.html">política de privacidade</a>.</li>
   </ul>
 </section>
 </main>
@@ -133,7 +141,7 @@
   <div class="container rodape__grid">
     <div><strong class="rodape__marca">Ebenezer Combustíveis</strong><address>Av. XI, 532, esquina com a Rua 57<br>Jereissati - Setor D<br>Maracanaú - CE, 61901-220</address><span>CNPJ 53.364.887/0001-63</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Av.+XI,+532,+esquina+com+Rua+57+-+Jereissati+-+Setor+D,+Maracana%C3%BA+-+CE,+61901-220" target="_blank" rel="noopener">Como chegar</a></div>
     <div><strong>Horário</strong><span>Aberto 24 horas, todos os dias</span></div>
-    <div><strong>Ebenezer Pontos</strong><a href="#regulamento">Regulamento</a><a href="#saldo">Consultar saldo</a></div>
+    <div><strong>Ebenezer Pontos</strong><a href="#regulamento">Regulamento</a><a href="cliente.html">Área do cliente</a><a href="privacidade.html">Privacidade</a></div>
   </div>
 </footer>
 </body>

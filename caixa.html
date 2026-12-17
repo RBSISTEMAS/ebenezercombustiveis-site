@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR" data-papel="caixa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Caixa — Ebenezer Pontos</title>
+<meta name="theme-color" content="#000033">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="paginas.css">
+<script src="config.js"></script>
+<script type="module" src="caixa.js"></script>
+</head>
+<body class="pagina">
+<header class="topo">
+  <div class="container topo__linha">
+    <span class="marca"><img src="assets/logo.svg" alt="" width="36" height="36"><span class="marca__nome">Ebenezer<small>Caixa de pontos</small></span></span>
+    <span class="topo__usuario" data-usuario></span>
+  </div>
+</header>
+<main class="container pagina__conteudo">
+  <p class="aviso-demo" data-demo hidden>Demonstração: dados fictícios, guardados só neste navegador.</p>
+  <div class="mensagem" data-msg role="status" hidden></div>
+
+  <section class="painel" data-tela="entrar" hidden>
+    <h1>Entrar no caixa</h1>
+    <form data-form-login class="campos">
+      <p class="dica" data-demo hidden>Na demonstração, qualquer e-mail e senha entram como gerente.</p>
+      <label for="email">E-mail</label>
+      <input id="email" type="email" autocomplete="username" required>
+      <label for="senha">Senha</label>
+      <input id="senha" type="password" autocomplete="current-password" required>
+      <button class="btn btn--azul" type="submit">Entrar</button>
+    </form>
+  </section>
+
+  <section data-tela="caixa" hidden>
+    <div class="grade-caixa">
+      <div class="painel">
+        <h1>Cliente</h1>
+        <form data-form-cpf class="campos linha-qr">
+          <label class="sr" for="cpf">CPF do cliente</label>
+          <input id="cpf" inputmode="numeric" autocomplete="off" required placeholder="CPF do cliente">
+          <button class="btn btn--azul" type="submit">Consultar</button>
+        </form>
+        <div data-cliente hidden>
+          <div class="saldo-grande saldo-grande--claro">
+            <span>Saldo de <b data-cliente-cpf></b></span>
+            <strong data-cliente-saldo>0</strong>
+            <span data-cliente-login></span>
+          </div>
+          <h2>Resgatar prêmio</h2>
+          <ul class="premios-caixa" data-premios></ul>
+          <div data-credito hidden>
+            <h2>Crédito manual (gerente)</h2>
+            <form data-form-credito class="campos">
+              <label for="pontos">Pontos</label>
+              <input id="pontos" type="number" min="1" step="1" required>
+              <label for="motivo">Motivo</label>
+              <input id="motivo" required placeholder="Ex.: nota de 12/12 não importada">
+              <button class="btn btn--contorno-azul" type="submit">Creditar</button>
+            </form>
+          </div>
+          <h2>Últimas movimentações</h2>
+          <ul class="extrato" data-extrato></ul>
+          <p class="vazio" data-extrato-vazio>Nenhuma movimentação.</p>
+        </div>
+      </div>
+
+      <div class="painel" data-simulador hidden>
+        <h2>Simular abastecimento</h2>
+        <p>Só na demonstração: faz o papel do XML da nota chegando ao sistema.</p>
+        <form data-form-simular class="campos">
+          <label for="sim-cpf">CPF na nota (deixe vazio para "sem CPF")</label>
+          <input id="sim-cpf" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00">
+          <label for="sim-litros">Litros</label>
+          <input id="sim-litros" type="number" min="0.1" step="0.01" value="40" required>
+          <button class="btn btn--azul" type="submit">Gerar nota</button>
+        </form>
+        <p class="dica" data-sim-chave hidden></p>
+        <button class="link" type="button" data-zerar>Zerar demonstração</button>
+      </div>
+    </div>
+    <button class="link" type="button" data-sair>Sair</button>
+  </section>
+
+</main>
+</body>
+</html>

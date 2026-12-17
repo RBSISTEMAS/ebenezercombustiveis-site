@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Área do cliente — Ebenezer Pontos</title>
+<meta name="theme-color" content="#000033">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="paginas.css">
+<script src="config.js"></script>
+<script type="module" src="cliente.js"></script>
+</head>
+<body class="pagina">
+<header class="topo">
+  <div class="container topo__linha">
+    <a class="marca" href="index.html"><img src="assets/logo.svg" alt="" width="36" height="36"><span class="marca__nome">Ebenezer<small>Combustíveis</small></span></a>
+    <a class="topo__voltar" href="index.html">Voltar ao site</a>
+  </div>
+</header>
+<main class="container pagina__conteudo">
+  <p class="aviso-demo" data-demo hidden>Demonstração: dados fictícios, guardados só neste navegador. Tudo começa zerado.</p>
+  <div class="mensagem" data-msg role="status" hidden></div>
+  <h1>Área do cliente</h1>
+
+  <section class="painel" data-tela="entrar" hidden>
+    <h2>Entrar</h2>
+    <form data-form-email class="campos">
+      <label for="email">Seu e-mail</label>
+      <input id="email" type="email" autocomplete="email" required placeholder="voce@email.com">
+      <button class="btn btn--azul" type="submit">Receber código</button>
+    </form>
+    <form data-form-codigo class="campos" hidden>
+      <p>Enviamos um código de 6 números para <strong data-email-enviado></strong>.</p>
+      <p class="dica" data-demo hidden>Na demonstração, qualquer código de 6 números funciona.</p>
+      <label for="codigo">Código</label>
+      <input id="codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required placeholder="000000">
+      <button class="btn btn--azul" type="submit">Entrar</button>
+      <button class="link" type="button" data-trocar-email>Usar outro e-mail</button>
+    </form>
+  </section>
+
+  <section class="painel" data-tela="vincular" hidden>
+    <h2>Ligue seu CPF à conta</h2>
+    <p>Para provar que o CPF é seu, use o cupom de um abastecimento em que você pediu <strong>CPF na nota</strong> (dos últimos 90 dias).</p>
+    <form data-form-vincular class="campos">
+      <label for="cpf">CPF</label>
+      <input id="cpf" inputmode="numeric" autocomplete="off" required placeholder="000.000.000-00">
+      <label for="chave-vinculo">Chave de acesso do cupom <span class="opcional" data-demo hidden>(opcional na demonstração)</span></label>
+      <div class="linha-qr">
+        <input id="chave-vinculo" inputmode="numeric" autocomplete="off" placeholder="44 números ou leia o QR code">
+        <button class="btn btn--contorno-azul" type="button" data-ler-qr="chave-vinculo" hidden>Ler QR code</button>
+      </div>
+      <video data-video="chave-vinculo" class="camera" playsinline muted hidden></video>
+      <label class="check"><input type="checkbox" id="aceite" required> Li e aceito o <a href="index.html#regulamento">regulamento</a> e a <a href="privacidade.html">política de privacidade</a>.</label>
+      <button class="btn btn--azul" type="submit">Ligar CPF</button>
+    </form>
+  </section>
+
+  <section data-tela="conta" hidden>
+    <div class="saldo-grande">
+      <span>Seu saldo</span>
+      <strong data-saldo>0</strong>
+      <span>pontos · CPF <span data-cpf></span></span>
+    </div>
+
+    <div class="painel">
+      <h2>Esqueceu o CPF na nota?</h2>
+      <p>Adicione a nota pelo QR code do cupom em até 7 dias. As notas chegam ao sistema em até 1 hora depois do abastecimento.</p>
+      <form data-form-nota class="campos">
+        <label for="chave-nota">Chave de acesso</label>
+        <div class="linha-qr">
+          <input id="chave-nota" inputmode="numeric" autocomplete="off" placeholder="44 números ou leia o QR code">
+          <button class="btn btn--contorno-azul" type="button" data-ler-qr="chave-nota" hidden>Ler QR code</button>
+        </div>
+        <video data-video="chave-nota" class="camera" playsinline muted hidden></video>
+        <button class="btn btn--azul" type="submit">Adicionar nota</button>
+      </form>
+    </div>
+
+    <div class="painel">
+      <h2>Extrato</h2>
+      <ul class="extrato" data-extrato></ul>
+      <p class="vazio" data-extrato-vazio>Nenhuma movimentação ainda. Peça CPF na nota no próximo abastecimento.</p>
+    </div>
+    <button class="link" type="button" data-sair>Sair</button>
+  </section>
+
+</main>
+</body>
+</html>

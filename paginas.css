@@ -1,0 +1,47 @@
+/* Páginas internas: área do cliente, caixa, privacidade */
+.pagina{background:var(--cinza);min-height:100vh}
+.pagina .topo{position:static}
+.topo__voltar,.topo__usuario{color:#fff;font-weight:600;font-size:15px;text-decoration:none}
+.topo__voltar:hover{color:var(--amarelo)}
+.pagina__conteudo{padding-top:32px;padding-bottom:64px;display:flex;flex-direction:column;gap:20px;max-width:760px}
+.pagina__conteudo h1{font-size:clamp(28px,4vw,36px)}
+.pagina__conteudo h2{font-size:22px}
+.painel{background:#fff;border-radius:20px;padding:clamp(20px,4vw,28px);display:flex;flex-direction:column;gap:14px}
+.campos{display:flex;flex-direction:column;gap:10px}
+.campos label{font-weight:600;font-size:15px;color:var(--texto-2)}
+.campos input:not([type=checkbox]){height:52px;border:1px solid #C3CED7;border-radius:12px;padding:0 16px;font:17px var(--corpo);color:var(--texto);width:100%}
+.campos .btn{margin-top:4px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400!important;color:var(--texto)!important}
+.check input{width:22px;height:22px;margin-top:2px;flex:none}
+.linha-qr{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch}
+.linha-qr input{flex:1 1 220px}
+.linha-qr .btn{margin-top:0}
+.camera{width:100%;max-height:320px;border-radius:12px;background:#000;object-fit:cover}
+.link{background:none;border:none;color:var(--azul);font:600 15px var(--corpo);text-decoration:underline;cursor:pointer;padding:10px 0;align-self:flex-start;min-height:44px}
+.dica,.opcional{font-size:14px;color:var(--texto-2)}
+.aviso-demo{background:var(--pessego);color:#7A3300;border-radius:12px;padding:12px 16px;font-weight:600;font-size:14px;margin:0}
+.mensagem{border-radius:12px;padding:14px 16px;font-weight:600}
+.mensagem--erro{background:#FDECEA;color:#A12A00}
+.mensagem--ok{background:#E8F5EE;color:#0A4F31}
+.mensagem--info{background:#fff;color:var(--texto)}
+.saldo-grande{background:var(--azul);color:var(--claro);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:4px}
+.saldo-grande strong{font-family:var(--titulo);font-size:clamp(48px,10vw,64px);color:var(--amarelo);line-height:1.05}
+.saldo-grande--claro{background:var(--cinza);color:var(--texto-2)}
+.saldo-grande--claro strong{color:var(--azul)}
+.extrato,.premios-caixa{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.extrato li,.premios-caixa li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--borda)}
+.extrato span,.premios-caixa span{display:flex;flex-direction:column}
+.extrato small,.premios-caixa small{color:var(--texto-2);font-size:13px}
+.extrato em{font-style:normal;font-weight:700;color:#0A7A4B;white-space:nowrap}
+.extrato em.neg{color:#A12A00}
+.premios-caixa .btn:disabled{background:#E3E9EE;color:#6B7A86;cursor:not-allowed}
+.vazio{color:var(--texto-2);margin:0}
+.grade-caixa{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;align-items:start}
+.pagina__conteudo:has([data-tela="caixa"]:not([hidden])){max-width:1200px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.privacidade h2{margin-top:12px}
+.privacidade p,.privacidade li{line-height:1.6}
+.campos.linha-qr{flex-direction:row}
+.campos.linha-qr .btn{margin-top:0}
+[data-tela="conta"]{display:flex;flex-direction:column;gap:20px}
+.mensagem{position:sticky;top:12px;z-index:3;box-shadow:0 4px 16px rgba(0,0,51,.12)}

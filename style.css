@@ -121,3 +121,6 @@ a{color:var(--azul)} a:hover{color:var(--laranja)}
   .simulador__res div{flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:4px 10px}
   .simulador__res div span:first-child{flex-basis:100%}
 }
+.btn--contorno-azul{border:1px solid var(--azul);color:var(--azul);background:#fff;min-height:52px;font-size:16px}
+.btn--contorno-azul:hover{background:var(--cinza);color:var(--azul)}
+.regras a{color:var(--azul)}
