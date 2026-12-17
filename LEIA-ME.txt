@@ -1,0 +1,23 @@
+SITE — EBENEZER COMBUSTÍVEIS (programa de pontos)
+
+Arquivos
+  index.html   página do site
+  style.css    cores e layout (azul #000033, laranja #F47A20, amarelo #FDB913)
+  script.js    regras do programa, simulador e consulta de saldo
+  assets/logo.svg  chama (versão aproximada; troque pelo arquivo oficial da logo)
+
+Como ver no computador
+  Dê dois cliques em index.html. Funciona sem instalar nada.
+
+O que preencher
+  1. script.js, no topo (CONFIG):
+     - pontosPorLitro: quantos pontos vale 1 litro (hoje = 1, ainda a definir)
+     - premios: nomes e custos em pontos
+     - apiSaldo: endereço do sistema que devolve o saldo { "saldo": 1234 }.
+       Enquanto ficar vazio, a consulta mostra um saldo de DEMONSTRAÇÃO.
+  2. index.html, procure os colchetes:
+     [TELEFONE], [X] meses.
+
+Como colocar no ar
+  É um site estático: basta enviar a pasta inteira para qualquer hospedagem
+  (Hostinger, Locaweb, HostGator, Netlify, Vercel, GitHub Pages etc.).

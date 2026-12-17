@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ebenezer Combustíveis — Programa de pontos</title>
+<meta name="description" content="Programa de pontos da Ebenezer Combustíveis: cada litro abastecido vale pontos, em qualquer combustível. Troque por prêmios no posto.">
+<meta name="theme-color" content="#000033">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo">
+  <div class="container topo__linha">
+    <a class="marca" href="#inicio">
+      <img src="assets/logo.svg" alt="" width="36" height="36">
+      <span class="marca__nome">Ebenezer<small>Combustíveis</small></span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <nav id="menu" class="menu" aria-label="Principal">
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#simulador">Simulador</a>
+      <a href="#premios">Prêmios</a>
+      <a href="#regulamento">Regulamento</a>
+      <a class="btn btn--laranja" href="#saldo">Consultar saldo</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+<section id="inicio" class="hero">
+  <div class="container hero__grid">
+    <div class="hero__texto">
+      <span class="sobretitulo">Programa de pontos</span>
+      <h1>Abasteceu, pontuou.</h1>
+      <p>Cada litro vale <strong class="amarelo"><span data-ppl></span> <span data-ppl-label></span></strong> em qualquer combustível: gasolina, etanol, diesel ou GNV. Junte pontos e troque por prêmios na Ebenezer Combustíveis.</p>
+      <div class="hero__acoes">
+        <a class="btn btn--laranja btn--grande" href="#saldo">Quero participar</a>
+        <a class="btn btn--contorno btn--grande" href="#simulador">Simular meus pontos</a>
+      </div>
+    </div>
+
+    <div class="celular" aria-label="Exemplo da tela do app" role="img">
+      <div class="app" aria-hidden="true">
+        <div class="app__topo">
+          <div class="app__marca"><img src="assets/logo.svg" alt="" width="24" height="24"><span>Ebenezer<small>Combustíveis</small></span></div>
+          <span class="app__ola">Olá, cliente</span>
+        </div>
+        <div class="app__saldo">
+          <span class="rotulo">Seu saldo</span>
+          <div><strong data-app-saldo></strong> pontos</div>
+          <div class="barra"><span data-app-barra></span></div>
+          <small>Faltam <b data-app-faltam></b> pontos para uma Lavagem simples</small>
+        </div>
+        <div class="app__lista">
+          <b>Últimos abastecimentos</b>
+          <div class="app__item"><i>GC</i><span>Gasolina comum<small>15/12 · 40 L</small></span><em data-app-pts="40"></em></div>
+          <div class="app__item"><i>ET</i><span>Etanol<small>08/12 · 35 L</small></span><em data-app-pts="35"></em></div>
+          <div class="app__item"><i>S10</i><span>Diesel S10<small>01/12 · 60 L</small></span><em data-app-pts="60"></em></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="faixa" aria-hidden="true"></div>
+</section>
+
+<section id="como-funciona" class="container secao">
+  <h2>Como funciona</h2>
+  <div class="cards">
+    <article class="card"><span class="num">1</span><h3>Cadastre-se</h3><p>No caixa do posto ou pelo app, com CPF ou telefone.</p></article>
+    <article class="card"><span class="num">2</span><h3>Identifique-se ao pagar</h3><p>Mostre o QR code do app ou informe seu CPF. Os pontos entram na hora.</p></article>
+    <article class="card"><span class="num">3</span><h3>Troque por prêmios</h3><p>Use seus pontos na pista, na loja de conveniência ou na lavagem.</p></article>
+  </div>
+</section>
+
+<section id="simulador" class="container secao">
+  <div class="simulador">
+    <div class="simulador__form">
+      <h2>Simule seus pontos</h2>
+      <p>Informe quantos litros você abastece por semana e veja quanto acumula.</p>
+      <label for="litros">Litros por semana</label>
+      <input id="litros" type="number" inputmode="decimal" min="0" step="1" value="50">
+    </div>
+    <div class="simulador__res" aria-live="polite">
+      <div><span>Por semana</span><strong data-sim="1"></strong><span>pontos</span></div>
+      <div><span>Por mês</span><strong data-sim="4"></strong><span>pontos</span></div>
+      <div><span>Por ano</span><strong data-sim="52"></strong><span>pontos</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="premios" class="container secao">
+  <h2>Prêmios</h2>
+  <div class="cards cards--4" data-premios></div>
+  <p class="nota">Prêmios e pontuação de exemplo, sujeitos a alteração.</p>
+</section>
+
+<section id="saldo" class="faixa-cinza">
+  <div class="container saldo">
+    <div>
+      <h2>Consulte seu saldo</h2>
+      <p>Ainda não participa? Faça o cadastro no caixa do posto ou pelo app e comece a pontuar no próximo abastecimento.</p>
+    </div>
+    <form class="saldo__form" novalidate>
+      <label for="doc">CPF ou telefone</label>
+      <input id="doc" name="doc" type="text" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00">
+      <button class="btn btn--azul" type="submit">Consultar</button>
+      <div class="saldo__res" data-saldo-res role="status" hidden></div>
+      <div class="saldo__erro" data-saldo-erro role="alert" hidden></div>
+    </form>
+  </div>
+</section>
+
+<section id="regulamento" class="container secao">
+  <h2>Regulamento resumido</h2>
+  <ul class="regras">
+    <li>Pontos válidos por [X] meses a partir do abastecimento.</li>
+    <li>Pontuação apenas com identificação no momento do pagamento.</li>
+    <li>Todos os combustíveis pontuam igual; frações de ponto não são acumuladas.</li>
+    <li>Pontos não são transferíveis nem convertidos em dinheiro.</li>
+  </ul>
+</section>
+</main>
+
+<footer class="rodape">
+  <div class="container rodape__grid">
+    <div><strong class="rodape__marca">Ebenezer Combustíveis</strong><address>Av. XI, 532 - Jereissati - Setor D<br>Maracanaú - CE, 61901-220</address><span>[TELEFONE]</span><span>CNPJ 53.364.887/0001-63</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Av.+XI,+532+-+Jereissati+-+Setor+D,+Maracana%C3%BA+-+CE,+61901-220" target="_blank" rel="noopener">Como chegar</a></div>
+    <div><strong>Horário</strong><span>Aberto 24 horas, todos os dias</span></div>
+    <div><strong>Ebenezer Pontos</strong><a href="#regulamento">Regulamento</a><a href="#saldo">Consultar saldo</a></div>
+  </div>
+</footer>
+</body>
+</html>
