@@ -1,0 +1,5 @@
+config.json
+enviados.txt
+*.log
+*.log.old
+enviar-xml.lock

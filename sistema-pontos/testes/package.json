@@ -1,0 +1,7 @@
+{
+  "name": "testes-sistema-pontos",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node gerar-xml-teste.mjs && node testar-nfce.mjs" },
+  "devDependencies": { "fast-xml-parser": "4.5.0" }
+}

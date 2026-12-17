@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?><NFe xmlns="http://www.portalfiscal.inf.br/nfe"><infNFe versao="4.00" Id="NFe23261253364887000163650010000001071123456784">
+    <ide><cUF>23</cUF><mod>65</mod><serie>1</serie><nNF>107</nNF><dhEmi>2026-12-17T08:15:00-03:00</dhEmi><tpAmb>1</tpAmb></ide>
+    <emit><CNPJ>53364887000163</CNPJ><xNome>POSTO TESTE</xNome></emit>
+    <dest><CPF>52998224725</CPF></dest>
+    
+      <det nItem="1"><prod><cProd>1</cProd><xProd>GASOLINA COMUM</xProd><NCM>27101259</NCM><CFOP>5656</CFOP>
+        <uCom>L</uCom><qCom>40.5230</qCom><vUnCom>1.00</vUnCom><vProd>255.30</vProd>
+        <comb><cProdANP>320102001</cProdANP><descANP>GASOLINA COMUM</descANP><UFCons>CE</UFCons></comb>
+      </prod></det>
+  </infNFe></NFe>

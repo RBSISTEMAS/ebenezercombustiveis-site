@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?><nfeProc xmlns="http://www.portalfiscal.inf.br/nfe" versao="4.00"><NFe xmlns="http://www.portalfiscal.inf.br/nfe"><infNFe versao="4.00" Id="NFe23261253364887000163650010000001101123456780">
+    <ide><cUF>23</cUF><mod>65</mod><serie>1</serie><nNF>110</nNF><dhEmi>2026-12-17T08:15:00-03:00</dhEmi><tpAmb>1</tpAmb></ide>
+    <emit><CNPJ>53364887000163</CNPJ><xNome>POSTO TESTE</xNome></emit>
+    <dest><CPF>12345678900</CPF></dest>
+    
+      <det nItem="1"><prod><cProd>1</cProd><xProd>ETANOL HIDRATADO</xProd><NCM>27101259</NCM><CFOP>5656</CFOP>
+        <uCom>L</uCom><qCom>30.0000</qCom><vUnCom>1.00</vUnCom><vProd>135.00</vProd>
+        <comb><cProdANP>810101001</cProdANP><descANP>ETANOL HIDRATADO</descANP><UFCons>CE</UFCons></comb>
+      </prod></det>
+  </infNFe></NFe>
+  <protNFe versao="4.00"><infProt><tpAmb>1</tpAmb><chNFe>23261253364887000163650010000001101123456780</chNFe><cStat>100</cStat><xMotivo>Autorizado o uso da NF-e</xMotivo></infProt></protNFe></nfeProc>

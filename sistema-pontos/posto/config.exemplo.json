@@ -1,0 +1,6 @@
+{
+  "pastaXml": "C:\\CAMINHO\\DA\\PASTA\\DE\\XML\\DO\\APPPOSTO",
+  "url": "https://SEU-PROJETO.supabase.co/functions/v1/importar-nfce",
+  "token": "COLE-AQUI-O-IMPORT_TOKEN",
+  "diasParaTras": 10
+}

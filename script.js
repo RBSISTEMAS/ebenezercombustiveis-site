@@ -13,12 +13,23 @@ const CONFIG = {
     { nome: 'Lavagem completa', custo: 648 }
   ],
 
-  // Endereço da API que devolve o saldo do cliente.
+  // Endereço da função "saldo" do Supabase (veja sistema-pontos/LEIA-ME.md), ex.:
+  // 'https://SEU-PROJETO.supabase.co/functions/v1/saldo'
   // Enquanto estiver vazio, a consulta mostra um saldo de DEMONSTRAÇÃO.
-  // A API deve responder JSON no formato: { "saldo": 1234 }
   apiSaldo: ''
 };
 /* ============================================================ */
+
+function cpfValido(c) {
+  if (c.length !== 11 || /^(\d)\1{10}$/.test(c)) return false;
+  const dv = (base) => {
+    let soma = 0;
+    for (let i = 0; i < base.length; i++) soma += Number(base[i]) * (base.length + 1 - i);
+    const r = (soma * 10) % 11;
+    return r === 10 ? 0 : r;
+  };
+  return dv(c.slice(0, 9)) === Number(c[9]) && dv(c.slice(0, 10)) === Number(c[10]);
+}
 
 const fmt = (n) => Math.floor(n).toLocaleString('pt-BR');
 const ppl = Number(CONFIG.pontosPorLitro);
@@ -94,8 +105,8 @@ document.addEventListener('DOMContentLoaded', () => {
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const digitos = doc.value.replace(/\D/g, '');
-    if (digitos.length !== 11 && digitos.length !== 10) {
-      mostrarErro('Informe um CPF (11 dígitos) ou telefone com DDD.');
+    if (!cpfValido(digitos)) {
+      mostrarErro('CPF inválido. Confira os 11 números.');
       return;
     }
     if (!CONFIG.apiSaldo) {
@@ -103,8 +114,8 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
     try {
-      const r = await fetch(CONFIG.apiSaldo + '?doc=' + encodeURIComponent(digitos), { headers: { Accept: 'application/json' } });
-      if (r.status === 404) { mostrarErro('Cadastro não encontrado. Procure o caixa do posto.'); return; }
+      const r = await fetch(CONFIG.apiSaldo + '?cpf=' + encodeURIComponent(digitos), { headers: { Accept: 'application/json' } });
+      if (r.status === 404) { mostrarErro('Ainda não há pontos para este CPF. Peça CPF na nota no próximo abastecimento.'); return; }
       if (!r.ok) throw new Error('HTTP ' + r.status);
       const dados = await r.json();
       if (typeof dados.saldo !== 'number' || !isFinite(dados.saldo)) throw new Error('resposta inválida');
